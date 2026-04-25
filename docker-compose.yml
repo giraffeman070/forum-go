@@ -1,0 +1,21 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "Ii123456"
+      MYSQL_DATABASE: forum
+
+  redis:
+    image: redis:latest
+    container_name: redis
+
+  app:
+    image: forum-go:v4
+    container_name: forum-go
+    depends_on:
+      - mysql
+      - redis
+    ports:
+      - "8081:8080" 
+    
