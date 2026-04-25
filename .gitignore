@@ -1,6 +1,5 @@
 *.log
 app
-forum-go
 .env
 .DS_Store
 tmp/
